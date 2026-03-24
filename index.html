@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CSV Email Automation</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Upload CSV & Send Email</h2>
+
+  <input type="file" id="fileInput" accept=".csv"><br>
+
+  <button onclick="sendCSV()">Send Emails</button>
+
+  <p id="status"></p>
+</div>
+
+<script>
+async function sendCSV() {
+  const fileInput = document.getElementById("fileInput");
+  const file = fileInput.files[0];
+
+  if (!file) {
+    alert("Please select a CSV file");
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("file", file);
+
+  document.getElementById("status").innerText = "⏳ Processing...";
+
+  try {
+    const res = await fetch("https://manmeet-234.app.n8n.cloud/webhook/c8f77065-e3ef-478f-861d-fe11760db9d6", {
+      method: "POST",
+      body: formData
+    });
+
+    if (res.ok) {
+      document.getElementById("status").innerText = "✅ Emails Sent!";
+    } else {
+      document.getElementById("status").innerText = "❌ Failed";
+    }
+
+  } catch (err) {
+    document.getElementById("status").innerText = "❌ Error connecting";
+  }
+}
+</script>
+
+</body>
+</html>
